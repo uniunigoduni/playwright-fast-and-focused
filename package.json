@@ -1,0 +1,39 @@
+{
+  "name": "playwright-fast-and-focused",
+  "version": "1.6.0",
+  "description": "Token-optimized browser automation CLI wrapper around @playwright/cli for AI agents",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uniunigoduni/playwright-fast-and-focused.git"
+  },
+  "homepage": "https://github.com/uniunigoduni/playwright-fast-and-focused#readme",
+  "bugs": {
+    "url": "https://github.com/uniunigoduni/playwright-fast-and-focused/issues"
+  },
+  "bin": {
+    "pwf": "./bin/pwf.mjs"
+  },
+  "files": [
+    "bin/pwf.mjs",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "playwright",
+    "playwright-cli",
+    "browser-automation",
+    "ai-agents",
+    "llm",
+    "cli",
+    "token-optimization"
+  ],
+  "dependencies": {
+    "@playwright/cli": "^0.1.26"
+  }
+}

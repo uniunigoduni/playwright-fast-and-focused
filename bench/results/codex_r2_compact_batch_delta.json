@@ -1,0 +1,112 @@
+{
+  "variant": "r2_compact_batch_delta",
+  "runner": "codex",
+  "model": "codex-default-low",
+  "timestamp": "2026-12-12T18:15:04.896Z",
+  "passCount": 4,
+  "totalTasks": 4,
+  "passRate": 1,
+  "totalToolOutputChars": 12371,
+  "maxToolOutputChars": 5211,
+  "totalUncachedInputTokens": 79256,
+  "totalOutputTokens": 945,
+  "totalTokens": 391881,
+  "avgToolCalls": 2.5,
+  "totalDurationMs": 62953,
+  "results": [
+    {
+      "taskId": "T1_shop",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 113740,
+      "cachedInputTokens": 99840,
+      "uncachedInputTokens": 13900,
+      "outputTokens": 286,
+      "totalTokens": 114026,
+      "maxTurnInputTokens": 113740,
+      "toolOutputChars": 4247,
+      "maxToolOutputChars": 3401,
+      "durationMs": 17407,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel"
+      ],
+      "finalText": "SKU `AUD-4429` · Stock **7**",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T2_apply",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 110391,
+      "cachedInputTokens": 69248,
+      "uncachedInputTokens": 41143,
+      "outputTokens": 276,
+      "totalTokens": 110667,
+      "maxTurnInputTokens": 110391,
+      "toolOutputChars": 980,
+      "maxToolOutputChars": 404,
+      "durationMs": 16896,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel"
+      ],
+      "finalText": "CONF-PRO-8831-OK",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T3_dashboard",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 111302,
+      "cachedInputTokens": 90112,
+      "uncachedInputTokens": 21190,
+      "outputTokens": 274,
+      "totalTokens": 111576,
+      "maxTurnInputTokens": 111302,
+      "toolOutputChars": 1933,
+      "maxToolOutputChars": 1426,
+      "durationMs": 19764,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel"
+      ],
+      "finalText": "ORION-7742-DELTA",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T4_article",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 1,
+      "inputTokens": 55503,
+      "cachedInputTokens": 52480,
+      "uncachedInputTokens": 3023,
+      "outputTokens": 109,
+      "totalTokens": 55612,
+      "maxTurnInputTokens": 55503,
+      "toolOutputChars": 5211,
+      "maxToolOutputChars": 5211,
+      "durationMs": 8886,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_compact_batch_delta/cli.mjs -s=b_r2compactbatchdel"
+      ],
+      "finalText": "13.4 ms",
+      "stderr": "Reading additional input from stdin...\n"
+    }
+  ]
+}

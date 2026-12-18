@@ -1,0 +1,112 @@
+{
+  "variant": "v5_compound_batch",
+  "runner": "codex",
+  "model": "codex-default-low",
+  "timestamp": "2026-12-12T17:50:12.673Z",
+  "passCount": 3,
+  "totalTasks": 4,
+  "passRate": 0.75,
+  "totalToolOutputChars": 34342,
+  "maxToolOutputChars": 10932,
+  "totalUncachedInputTokens": 100381,
+  "totalOutputTokens": 1019,
+  "totalTokens": 406552,
+  "avgToolCalls": 2.5,
+  "totalDurationMs": 70038,
+  "results": [
+    {
+      "taskId": "T1_shop",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 121712,
+      "cachedInputTokens": 110592,
+      "uncachedInputTokens": 11120,
+      "outputTokens": 289,
+      "totalTokens": 122001,
+      "maxTurnInputTokens": 121712,
+      "toolOutputChars": 13246,
+      "maxToolOutputChars": 10932,
+      "durationMs": 16293,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T1_sho",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T1_sho",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T1_sho"
+      ],
+      "finalText": "Acoustic DAC Mini — SKU `AUD-4429`, 7 in stock.",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T2_apply",
+      "passed": false,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 111648,
+      "cachedInputTokens": 85760,
+      "uncachedInputTokens": 25888,
+      "outputTokens": 360,
+      "totalTokens": 112008,
+      "maxTurnInputTokens": 111648,
+      "toolOutputChars": 3437,
+      "maxToolOutputChars": 1157,
+      "durationMs": 28589,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T2_app",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T2_app",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T2_app"
+      ],
+      "finalText": "No confirmation code was generated. The confirmation modal blocked the “Agree to terms” checkbox, so the application could not be submitted.",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T3_dashboard",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 115796,
+      "cachedInputTokens": 86528,
+      "uncachedInputTokens": 29268,
+      "outputTokens": 264,
+      "totalTokens": 116060,
+      "maxTurnInputTokens": 115796,
+      "toolOutputChars": 8009,
+      "maxToolOutputChars": 5053,
+      "durationMs": 16168,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T3_das",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T3_das",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T3_das"
+      ],
+      "finalText": "ORION-7742-DELTA",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T4_article",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 1,
+      "inputTokens": 56377,
+      "cachedInputTokens": 22272,
+      "uncachedInputTokens": 34105,
+      "outputTokens": 106,
+      "totalTokens": 56483,
+      "maxTurnInputTokens": 56377,
+      "toolOutputChars": 9650,
+      "maxToolOutputChars": 9650,
+      "durationMs": 8988,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/v5_compound_batch/cli.mjs -s=b_v5compoundbatch_T4_art"
+      ],
+      "finalText": "13.4 ms",
+      "stderr": "Reading additional input from stdin...\n"
+    }
+  ]
+}

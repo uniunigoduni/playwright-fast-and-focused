@@ -1,0 +1,113 @@
+{
+  "variant": "r2_ultra_terse_dsl",
+  "runner": "codex",
+  "model": "codex-default-low",
+  "timestamp": "2026-12-12T18:24:13.594Z",
+  "passCount": 4,
+  "totalTasks": 4,
+  "passRate": 1,
+  "totalToolOutputChars": 9638,
+  "maxToolOutputChars": 3807,
+  "totalUncachedInputTokens": 37207,
+  "totalOutputTokens": 988,
+  "totalTokens": 418739,
+  "avgToolCalls": 2.75,
+  "totalDurationMs": 62541,
+  "results": [
+    {
+      "taskId": "T1_shop",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 4,
+      "inputTokens": 140914,
+      "cachedInputTokens": 138112,
+      "uncachedInputTokens": 2802,
+      "outputTokens": 298,
+      "totalTokens": 141212,
+      "maxTurnInputTokens": 140914,
+      "toolOutputChars": 3163,
+      "maxToolOutputChars": 1211,
+      "durationMs": 18378,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T1_sh",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T1_sh",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T1_sh",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T1_sh"
+      ],
+      "finalText": "Acoustic DAC Mini — SKU `AUD-4429`, stock **7**.",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T2_apply",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 110475,
+      "cachedInputTokens": 90880,
+      "uncachedInputTokens": 19595,
+      "outputTokens": 288,
+      "totalTokens": 110763,
+      "maxTurnInputTokens": 110475,
+      "toolOutputChars": 1002,
+      "maxToolOutputChars": 449,
+      "durationMs": 18722,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T2_ap",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T2_ap",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T2_ap"
+      ],
+      "finalText": "CONF-PRO-8831-OK",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T3_dashboard",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 110997,
+      "cachedInputTokens": 98048,
+      "uncachedInputTokens": 12949,
+      "outputTokens": 290,
+      "totalTokens": 111287,
+      "maxTurnInputTokens": 110997,
+      "toolOutputChars": 1666,
+      "maxToolOutputChars": 911,
+      "durationMs": 16894,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T3_da",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T3_da",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T3_da"
+      ],
+      "finalText": "ORION-7742-DELTA",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T4_article",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 1,
+      "inputTokens": 55365,
+      "cachedInputTokens": 53504,
+      "uncachedInputTokens": 1861,
+      "outputTokens": 112,
+      "totalTokens": 55477,
+      "maxTurnInputTokens": 55365,
+      "toolOutputChars": 3807,
+      "maxToolOutputChars": 3807,
+      "durationMs": 8547,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_ultra_terse_dsl/cli.mjs -s=b_r2ultratersedsl_T4_ar"
+      ],
+      "finalText": "13.4 ms",
+      "stderr": "Reading additional input from stdin...\n"
+    }
+  ]
+}

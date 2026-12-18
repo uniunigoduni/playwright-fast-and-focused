@@ -1,0 +1,113 @@
+{
+  "variant": "r2_one_shot_macro",
+  "runner": "codex",
+  "model": "codex-default-low",
+  "timestamp": "2026-12-12T18:24:13.085Z",
+  "passCount": 4,
+  "totalTasks": 4,
+  "passRate": 1,
+  "totalToolOutputChars": 7945,
+  "maxToolOutputChars": 3445,
+  "totalUncachedInputTokens": 60541,
+  "totalOutputTokens": 1022,
+  "totalTokens": 418811,
+  "avgToolCalls": 2.75,
+  "totalDurationMs": 61992,
+  "results": [
+    {
+      "taskId": "T1_shop",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 113655,
+      "cachedInputTokens": 110848,
+      "uncachedInputTokens": 2807,
+      "outputTokens": 286,
+      "totalTokens": 113941,
+      "maxTurnInputTokens": 113655,
+      "toolOutputChars": 4152,
+      "maxToolOutputChars": 3445,
+      "durationMs": 16956,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T1_shop",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T1_shop",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T1_shop"
+      ],
+      "finalText": "SKU `AUD-4429` · Stock **7**",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T2_apply",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 110392,
+      "cachedInputTokens": 88064,
+      "uncachedInputTokens": 22328,
+      "outputTokens": 276,
+      "totalTokens": 110668,
+      "maxTurnInputTokens": 110392,
+      "toolOutputChars": 1021,
+      "maxToolOutputChars": 493,
+      "durationMs": 15738,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T2_appl",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T2_appl",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T2_appl"
+      ],
+      "finalText": "CONF-PRO-8831-OK",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T3_dashboard",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 111330,
+      "cachedInputTokens": 96512,
+      "uncachedInputTokens": 14818,
+      "outputTokens": 267,
+      "totalTokens": 111597,
+      "maxTurnInputTokens": 111330,
+      "toolOutputChars": 2041,
+      "maxToolOutputChars": 1296,
+      "durationMs": 16919,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T3_dash",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T3_dash",
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T3_dash"
+      ],
+      "finalText": "ORION-7742-DELTA",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T4_article",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 2,
+      "inputTokens": 82412,
+      "cachedInputTokens": 61824,
+      "uncachedInputTokens": 20588,
+      "outputTokens": 193,
+      "totalTokens": 82605,
+      "maxTurnInputTokens": 82412,
+      "toolOutputChars": 731,
+      "maxToolOutputChars": 458,
+      "durationMs": 12379,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T4_arti",
+        "/opt/homebrew/bin/bash -lc \"/opt/homebrew/bin/node <repo>/variants/r2_one_shot_macro/cli.mjs -s=b_r2oneshotmacro_T4_arti"
+      ],
+      "finalText": "13.4 ms",
+      "stderr": "Reading additional input from stdin...\n"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Playwright CLI runtime & snapshots
+.playwright-cli/
+playwright-report/
+test-results/
+
+# Local competitor clones & scratch experiments
+competitors/
+variants/
+
+# Screenshots & temporary benchmark artifacts
+*.png
+*.jpg
+*.jpeg
+*.webp
+!assets/*.png
+!assets/*.jpg
+!assets/*.webp
+!assets/*.svg
+*.log
+*.tmp
+.cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+.claude/
+
+.playwright/

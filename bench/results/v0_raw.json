@@ -1,0 +1,54 @@
+{
+  "variant": "v0_raw",
+  "model": "default",
+  "timestamp": "2026-12-12T17:21:55.539Z",
+  "passCount": 0,
+  "totalTasks": 2,
+  "passRate": 0,
+  "totalTokens": 5071,
+  "avgTokens": 2536,
+  "avgTurns": 2,
+  "avgToolCalls": 2,
+  "maxTurnInputTokens": 324,
+  "totalDurationMs": 180059,
+  "results": [
+    {
+      "taskId": "T1_shop",
+      "passed": false,
+      "timedOut": true,
+      "exitCode": 143,
+      "turns": 2,
+      "toolCalls": 2,
+      "inputTokens": 465,
+      "outputTokens": 168,
+      "totalTokens": 2531,
+      "maxTurnInputTokens": 314,
+      "durationMs": 90032,
+      "stopReasons": [
+        "toolUse",
+        "toolUse"
+      ],
+      "finalText": "",
+      "stderr": ""
+    },
+    {
+      "taskId": "T2_apply",
+      "passed": false,
+      "timedOut": true,
+      "exitCode": 143,
+      "turns": 2,
+      "toolCalls": 2,
+      "inputTokens": 478,
+      "outputTokens": 150,
+      "totalTokens": 2540,
+      "maxTurnInputTokens": 324,
+      "durationMs": 90027,
+      "stopReasons": [
+        "toolUse",
+        "toolUse"
+      ],
+      "finalText": "",
+      "stderr": ""
+    }
+  ]
+}

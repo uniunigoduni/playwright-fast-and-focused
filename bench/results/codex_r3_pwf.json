@@ -1,0 +1,113 @@
+{
+  "variant": "r3_pwf",
+  "runner": "codex",
+  "model": "codex-default-low",
+  "timestamp": "2026-12-12T18:25:12.478Z",
+  "passCount": 4,
+  "totalTasks": 4,
+  "passRate": 1,
+  "totalToolOutputChars": 5219,
+  "maxToolOutputChars": 1205,
+  "totalUncachedInputTokens": 47323,
+  "totalOutputTokens": 857,
+  "totalTokens": 417332,
+  "avgToolCalls": 2.75,
+  "totalDurationMs": 58453,
+  "results": [
+    {
+      "taskId": "T1_shop",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 4,
+      "inputTokens": 140006,
+      "cachedInputTokens": 126592,
+      "uncachedInputTokens": 13414,
+      "outputTokens": 300,
+      "totalTokens": 140306,
+      "maxTurnInputTokens": 140006,
+      "toolOutputChars": 1959,
+      "maxToolOutputChars": 1205,
+      "durationMs": 17644,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '<repo>/bin/pwf.mjs -s=b_r3pwf_T1_shop_up8a open http://127.0.0.1:18765/shop'",
+        "/opt/homebrew/bin/bash -lc \"<repo>/bin/pwf.mjs -s=b_r3pwf_T1_shop_up8a do e97=Audio e99=15000 'e101=Rating: High to Low'",
+        "/opt/homebrew/bin/bash -lc '<repo>/bin/pwf.mjs -s=b_r3pwf_T1_shop_up8a do e306'",
+        "/opt/homebrew/bin/bash -lc '<repo>/bin/pwf.mjs -s=b_r3pwf_T1_shop_up8a close'"
+      ],
+      "finalText": "Acoustic DAC Mini — **SKU `AUD-4429`**, **7 in stock**.",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T2_apply",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 110510,
+      "cachedInputTokens": 108800,
+      "uncachedInputTokens": 1710,
+      "outputTokens": 225,
+      "totalTokens": 110735,
+      "maxTurnInputTokens": 110510,
+      "toolOutputChars": 1002,
+      "maxToolOutputChars": 449,
+      "durationMs": 16735,
+      "commands": [
+        "/bin/zsh -lc \"bash -c '<repo>/bin/pwf.mjs -s=b_r3pwf_T2_apply_v2y8 open http://127.0.0.1:18765/apply'\"",
+        "/bin/zsh -lc \"bash -c '<repo>/bin/pwf.mjs -s=b_r3pwf_T2_apply_v2y8 do \\\"e100=Taro Yamada\\\" e103=Engineer e106=Pro e109 e",
+        "/bin/zsh -lc \"bash -c '<repo>/bin/pwf.mjs -s=b_r3pwf_T2_apply_v2y8 do e155'\""
+      ],
+      "finalText": "CONF-PRO-8831-OK",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T3_dashboard",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 3,
+      "inputTokens": 111137,
+      "cachedInputTokens": 107520,
+      "uncachedInputTokens": 3617,
+      "outputTokens": 230,
+      "totalTokens": 111367,
+      "maxTurnInputTokens": 111137,
+      "toolOutputChars": 1666,
+      "maxToolOutputChars": 911,
+      "durationMs": 15798,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '<repo>/bin/pwf.mjs -s=b_r3pwf_T3_dashboard_vg2f open http://127.0.0.1:18765/dashboard'",
+        "/opt/homebrew/bin/bash -lc \"<repo>/bin/pwf.mjs -s=b_r3pwf_T3_dashboard_vg2f do 'e97=Project Orion' e99=Urgent e100\"",
+        "/opt/homebrew/bin/bash -lc '<repo>/bin/pwf.mjs -s=b_r3pwf_T3_dashboard_vg2f do e263'"
+      ],
+      "finalText": "ORION-7742-DELTA",
+      "stderr": "Reading additional input from stdin...\n"
+    },
+    {
+      "taskId": "T4_article",
+      "passed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "turns": 1,
+      "toolCalls": 1,
+      "inputTokens": 54822,
+      "cachedInputTokens": 26240,
+      "uncachedInputTokens": 28582,
+      "outputTokens": 102,
+      "totalTokens": 54924,
+      "maxTurnInputTokens": 54822,
+      "toolOutputChars": 592,
+      "maxToolOutputChars": 592,
+      "durationMs": 8276,
+      "commands": [
+        "/opt/homebrew/bin/bash -lc '<repo>/bin/pwf.mjs -s=b_r3pwf_T4_article_vsgb open http://127.0.0.1:18765/article --find Mod"
+      ],
+      "finalText": "13.4 ms",
+      "stderr": "Reading additional input from stdin...\n"
+    }
+  ]
+}
