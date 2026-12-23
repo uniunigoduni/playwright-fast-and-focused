@@ -455,9 +455,26 @@ function hasPlaywrightExtension(profilePath) {
   return false;
 }
 
+let CHROME_PROFILES_TCC_BLOCKED = false;
+
 function discoverChromeProfiles() {
+  CHROME_PROFILES_TCC_BLOCKED = false;
   const userDataDir = getChromeUserDataDir();
   if (!userDataDir || !fs.existsSync(userDataDir)) return [];
+  if (process.platform === 'darwin') {
+    // macOS TCC (App Data Protection) can block readdirSync on Chrome's User Data dir
+    // indefinitely when running headless/background without Full Disk Access.
+    const probe = spawnSync(
+      process.execPath,
+      ['-e', 'require("fs").readdirSync(process.argv[1]);', userDataDir],
+      { timeout: 1500, stdio: 'ignore' }
+    );
+    if ((probe.error && probe.error.code === 'ETIMEDOUT') || probe.signal) {
+      CHROME_PROFILES_TCC_BLOCKED = true;
+      return [];
+    }
+    if (probe.status !== 0) return [];
+  }
   const profiles = [];
   const localStatePath = path.join(userDataDir, 'Local State');
   let infoCache = {};
@@ -512,8 +529,8 @@ function applyPreset(opts) {
 function resolveExtensionAttachGuards(opts, url) {
   if (!opts.extension) return;
   const cfg = loadUserConfig();
-  const profiles = discoverChromeProfiles();
-  const withExt = profiles.filter((p) => p.extInstalled);
+  let profiles = null;
+  const getProfiles = () => (profiles ?? (profiles = discoverChromeProfiles()));
 
   if (!opts.profileDirName) {
     if (cfg.defaultProfile) {
@@ -530,13 +547,16 @@ function resolveExtensionAttachGuards(opts, url) {
       }
     } else if (cfg.allowedProfiles.length === 1) {
       opts.profileDirName = cfg.allowedProfiles[0];
-    } else if (withExt.length === 1) {
-      opts.profileDirName = withExt[0].dir;
-    } else if (withExt.length > 1) {
-      console.error('!PROFILE_REQUIRED: Multiple Chrome profiles have Playwright Extension installed:');
-      for (const p of withExt) console.error(`  - --profile-dir-name="${p.dir}"  (${p.displayName})`);
-      console.error('Specify --profile-dir-name="<dir>" or save a preset with `pwf profile add <alias> --extension=chrome --profile-dir-name="<dir>"`.');
-      process.exit(2);
+    } else {
+      const withExt = getProfiles().filter((p) => p.extInstalled);
+      if (withExt.length === 1) {
+        opts.profileDirName = withExt[0].dir;
+      } else if (withExt.length > 1) {
+        console.error('!PROFILE_REQUIRED: Multiple Chrome profiles have Playwright Extension installed:');
+        for (const p of withExt) console.error(`  - --profile-dir-name="${p.dir}"  (${p.displayName})`);
+        console.error('Specify --profile-dir-name="<dir>" or save a preset with `pwf profile add <alias> --extension=chrome --profile-dir-name="<dir>"`.');
+        process.exit(2);
+      }
     }
   }
 
@@ -551,7 +571,7 @@ function resolveExtensionAttachGuards(opts, url) {
 
   const { token } = getExtensionTokenInfo();
   if (!token && !opts.waitApproval) {
-    const matched = profiles.find((p) => p.dir === opts.profileDirName);
+    const matched = getProfiles().find((p) => p.dir === opts.profileDirName);
     const targetDesc = matched ? `${matched.dir} (${matched.displayName})` : (opts.profileDirName || 'default Chrome profile');
     const dirFlag = opts.profileDirName ? ` --profile-dir-name="${opts.profileDirName}"` : '';
     const urlPart = url ? ` ${url}` : '';
@@ -601,6 +621,8 @@ function handleDoctor() {
     if (hiddenCount > 0) {
       console.log(`  (${hiddenCount} other profile(s) hidden by profile_lock)`);
     }
+  } else if (CHROME_PROFILES_TCC_BLOCKED) {
+    console.log('chrome_profiles: blocked by macOS TCC (grant Full Disk Access / App Data permission to inspect Chrome profiles; saved presets still work)');
   } else {
     console.log('chrome_profiles: none detected');
   }
