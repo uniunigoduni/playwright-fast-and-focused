@@ -1649,16 +1649,25 @@ function isDialogBlocked(text) {
   return /blocked by an open|###\s+Modal state|run dialog-accept or dialog-dismiss/i.test(text || '');
 }
 
+const DIALOG_RETRYABLE = new Set(['goto', 'snapshot', 'tab-list', 'reload', 'go-back', 'screenshot']);
 function runPwAutoDialog(session, args, extraEnv = null, pwOpts = null) {
-  const optsNoExit = { ...(pwOpts || {}), noExitOnTimeout: true };
+  // Default timeout so a native beforeunload/alert dialog cannot hang forever:
+  // without it ACTIVE_TIMEOUT_MS=0 meant the timeout branch below never fired
+  // in normal use and Chrome sat on "Leave site?" until dismissed by hand.
+  const baseOpts = { ...(pwOpts || {}) };
+  if (!baseOpts.timeout && ACTIVE_TIMEOUT_MS <= 0) baseOpts.timeout = 30000;
+  const optsNoExit = { ...baseOpts, noExitOnTimeout: true };
   let res = runPw(session, args, extraEnv, optsNoExit);
   const combined = (res.stdout || '') + '\n' + (res.stderr || '');
   if (res.timedOut) {
     // Try accepting a potentially blocking beforeunload/alert dialog once before failing
     const acc = runPw(session, ['dialog-accept'], null, { timeout: 5000, noExitOnTimeout: true });
     if (acc.status === 0 && !acc.timedOut) {
-      res = runPw(session, args, extraEnv, pwOpts);
-      return res;
+      // Only re-run idempotent commands; eval/click/press may have already
+      // taken effect before the dialog appeared, so snapshot instead.
+      if (DIALOG_RETRYABLE.has(args[0])) return runPw(session, args, extraEnv, baseOpts);
+      const snap = runPw(session, ['snapshot'], null, { ...baseOpts, noExitOnTimeout: true });
+      return snap.status === 0 ? snap : acc;
     }
     if (!pwOpts || !pwOpts.noExitOnTimeout) {
       console.error(`!TIMEOUT: command exceeded ${res.timeoutMs}ms (run 'pwf reset' if the session is stuck).`);
@@ -1667,11 +1676,11 @@ function runPwAutoDialog(session, args, extraEnv = null, pwOpts = null) {
     return res;
   }
   if (isDialogBlocked(combined)) {
-    const acc = runPw(session, ['dialog-accept'], null, pwOpts);
-    if (res.status === 0 && args[0] === 'goto') {
-      return acc.status === 0 ? acc : runPw(session, ['snapshot'], null, pwOpts);
+    const acc = runPw(session, ['dialog-accept'], null, { ...baseOpts, noExitOnTimeout: true });
+    if (args[0] === 'goto' || !DIALOG_RETRYABLE.has(args[0])) {
+      return acc.status === 0 ? acc : runPw(session, ['snapshot'], null, baseOpts);
     }
-    res = runPw(session, args, extraEnv, pwOpts);
+    res = runPw(session, args, extraEnv, baseOpts);
   }
   return res;
 }
@@ -1688,7 +1697,7 @@ function handleGoto(opts, rest) {
 }
 
 function handleSnap(opts) {
-  const res = runPw(opts.session, ['snapshot']);
+  const res = runPwAutoDialog(opts.session, ['snapshot']);
   ensureSnapshotAndPrint(opts.session, res, opts);
 }
 
@@ -1834,7 +1843,7 @@ function handleShot(opts, rest) {
   pwArgs.push(`--filename=${absPath}`);
   if (opts.fullPage) pwArgs.push('--full-page');
 
-  const res = runPw(opts.session, pwArgs);
+  const res = runPwAutoDialog(opts.session, pwArgs);
   const combined = (res.stdout || '') + '\n' + (res.stderr || '');
   if (res.status !== 0) {
     const err = extractError(combined);
@@ -1870,7 +1879,7 @@ function handleEval(opts, rest) {
     console.error('eval requires <js>, `-` (stdin), or `--file=<path>`');
     process.exit(1);
   }
-  const res = runPw(opts.session, ['eval', expr]);
+  const res = runPwAutoDialog(opts.session, ['eval', expr]);
   const combined = (res.stdout || '') + '\n' + (res.stderr || '');
   appendAuditLog({ session: opts.session, cmd: 'eval', url: loadState(opts.session).url || null, bytes: expr.length, status: res.status ?? 0 });
   if (res.status !== 0) {
@@ -1893,7 +1902,7 @@ function handleTabs(opts, cmd, rest) {
   } else {
     pwArgs = ['tab-select', rest[0]];
   }
-  const res = runPw(opts.session, pwArgs);
+  const res = runPwAutoDialog(opts.session, pwArgs);
   const combined = (res.stdout || '') + '\n' + (res.stderr || '');
   if (pwArgs[0] === 'tab-list') {
     const m = combined.match(/###\s+(?:Open tabs|Result)\s*\n([\s\S]*?)(?=\n###\s+|\s*$)/i);
@@ -2068,17 +2077,17 @@ function main() {
     case 'screenshot': handleShot(opts, rest); break;
     case 'eval': handleEval(opts, rest); break;
     case 'press': {
-      const res = runPw(opts.session, ['press', ...rest]);
+      const res = runPwAutoDialog(opts.session, ['press', ...rest]);
       ensureSnapshotAndPrint(opts.session, res, opts);
       break;
     }
     case 'back': {
-      const res = runPw(opts.session, ['go-back']);
+      const res = runPwAutoDialog(opts.session, ['go-back']);
       ensureSnapshotAndPrint(opts.session, res, opts);
       break;
     }
     case 'reload': {
-      const res = runPw(opts.session, ['reload']);
+      const res = runPwAutoDialog(opts.session, ['reload']);
       ensureSnapshotAndPrint(opts.session, res, opts);
       break;
     }
